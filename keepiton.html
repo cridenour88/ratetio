@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep It On membership | Turn It On Electric</title><meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f5f7fa;color:#111}
+.wrap{max-width:560px;margin:0 auto;padding:24px 16px 50px;text-align:center}
+img{width:280px;max-width:80%}
+ul{text-align:left;background:#fff;border-radius:12px;padding:18px 18px 18px 38px;font-size:18px;line-height:1.6}
+.btn{display:block;font-size:21px;font-weight:700;padding:18px;border-radius:12px;background:#1872d0;color:#fff;text-decoration:none;margin:14px 0;border:0;width:100%;cursor:pointer}
+.alt{background:#111}
+form{display:none;text-align:left;background:#fff;border-radius:12px;padding:16px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:1px solid #c8d0da;border-radius:10px}
+.done{display:none;font-size:19px;padding:20px 0}
+</style></head><body><div class="wrap">
+<img src="/kio.png" alt="Keep It On membership by Turn It On Electric">
+<ul>
+<li>Yearly electrical safety check of your home</li>
+<li>Priority booking when you need us</li>
+<li>10% off our work</li>
+<li>Half off a standard troubleshoot visit</li>
+</ul>
+<a class="btn" href="tel:+16028334750">Call us to join: (602) 833-4750</a>
+<button class="btn alt" id="cb">Have us call you</button>
+<form id="f">
+<label for="n">Name</label><input id="n" name="name" required>
+<label for="p">Phone</label><input id="p" name="phone" type="tel" required>
+<label for="a">Home address</label><input id="a" name="address">
+<button class="btn" type="submit">Call me about Keep It On</button>
+</form>
+<div class="done" id="d">Thanks. We'll call you soon to get you set up.</div>
+</div>
+<script>
+const FORM_URL='__FORM_URL__';
+document.getElementById('cb').onclick=()=>{document.getElementById('f').style.display='block';document.getElementById('cb').style.display='none';};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;
+try{fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'keepiton',name:f.name.value,phone:f.phone.value,address:f.address.value})})}catch(x){}
+f.style.display='none';document.getElementById('d').style.display='block';};
+</script></body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How did we do? | Turn It On Electric</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--blue:#1872d0;--ink:#111;--mute:#555;--line:#dfe4ea}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#f5f7fa}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.logo{display:block;width:260px;max-width:70%;margin:8px auto 20px}
+h1{font-size:28px;text-align:center;margin:0 0 6px}.sub{text-align:center;color:var(--mute);margin:0 0 22px}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:640px;margin:0 auto}
+.scale button{aspect-ratio:1;font-size:22px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.scale button:hover{border-color:var(--blue)}
+.ends{display:flex;justify-content:space-between;max-width:640px;margin:6px auto 0;color:var(--mute);font-size:14px}
+.panel{display:none;margin-top:28px}
+.fix{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:28px 24px;min-height:78vh}
+.fix h2{font-size:30px;margin:0 0 8px}.fix p{font-size:18px;color:#333;margin:0 0 18px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font-size:18px;padding:14px;border:1px solid #c8d0da;border-radius:10px;font-family:inherit}
+textarea{min-height:220px}
+.btn{display:block;width:100%;text-align:center;font-size:20px;font-weight:700;padding:18px;border-radius:12px;border:0;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer;margin-top:18px}
+.happy{background:#fff;border-radius:14px;padding:28px 24px;text-align:center}
+.happy h2{font-size:30px;margin:0 0 10px}
+.small{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute);text-align:center}
+.small a{color:var(--blue)}
+.done{display:none;font-size:20px;text-align:center;padding:30px 0}
+@media(max-width:520px){.scale{grid-template-columns:repeat(5,1fr)}}
+</style></head><body><div class="wrap">
+<img class="logo" src="/logo.png" alt="Turn It On Electric">
+<h1>How did we do?</h1>
+<p class="sub">On a scale of 1 to 10, how likely are you to recommend us to a friend?</p>
+<div class="scale" id="scale"></div>
+<div class="ends"><span>Not likely</span><span>Very likely</span></div>
+
+<div class="panel" id="low">
+  <div class="fix">
+    <h2>We want to make this right.</h2>
+    <p>Tell us what happened. Josh, our service manager, reads every one of these and will call you.</p>
+    <form id="fixform">
+      <label for="n">Your name</label><input id="n" name="name" required>
+      <label for="ph">Best phone number</label><input id="ph" name="phone" type="tel" required>
+      <label for="m">What happened?</label><textarea id="m" name="message" required></textarea>
+      <button class="btn" type="submit">Send to Josh</button>
+    </form>
+    <div class="done" id="lowdone">Got it. Josh will reach out soon. Thank you for telling us.</div>
+  </div>
+  <div class="small">Prefer to post a public review? <a href="https://g.page/r/CYOH5B4RxCHVEBM/review">Leave a Google review</a></div>
+</div>
+
+<div class="panel" id="high">
+  <div class="happy">
+    <h2>Thank you!</h2>
+    <p>Would you share that on Google? It takes about a minute and helps your neighbors find a good electrician.</p>
+    <a class="btn" href="https://g.page/r/CYOH5B4RxCHVEBM/review">Leave a Google review</a>
+  </div>
+  <div class="small">Anything we could have done better? <a href="#" id="tojosh">Tell Josh directly</a></div>
+</div>
+</div>
+<script>
+const FORM_URL='__FORM_URL__';
+let score=null;
+const s=document.getElementById('scale');
+for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>pick(i);s.appendChild(b);}
+function send(data){try{fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)})}catch(e){}}
+function pick(i){score=i;send({type:'score',score:i});
+ document.getElementById('low').style.display=i<=7?'block':'none';
+ document.getElementById('high').style.display=i>=8?'block':'none';
+ document.getElementById(i<=7?'low':'high').scrollIntoView({behavior:'smooth'});}
+document.getElementById('tojosh').onclick=e=>{e.preventDefault();document.getElementById('high').style.display='none';document.getElementById('low').style.display='block';document.getElementById('low').scrollIntoView({behavior:'smooth'});};
+document.getElementById('fixform').onsubmit=e=>{e.preventDefault();const f=e.target;
+ send({type:'feedback',score,name:f.name.value,phone:f.phone.value,message:f.message.value});
+ f.style.display='none';document.getElementById('lowdone').style.display='block';};
+</script></body></html>
