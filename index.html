@@ -40,7 +40,7 @@ textarea{min-height:220px}
       <label for="n">Your name</label><input id="n" name="name" required>
       <label for="ph">Best phone number</label><input id="ph" name="phone" type="tel" required>
       <label for="m">What happened?</label><textarea id="m" name="message" required></textarea>
-      <button class="btn" type="submit">Send to Josh</button>
+      <button class="btn" type="submit">Give us feedback</button>
     </form>
     <div class="done" id="lowdone">Got it. Josh will reach out soon. Thank you for telling us.</div>
   </div>
@@ -57,17 +57,17 @@ textarea{min-height:220px}
 </div>
 </div>
 <script>
-const FORM_URL='https://script.google.com/macros/s/AKfycbwh56DsfDYB9dTJUpvjdHM2qGVXy45G1F_HVIyMm4Ytmmmyom7Gs-yfRiJQ-Y0buWLv/exec';const TEST=location.search.indexOf('test=1')>-1;
+const FORM_URL='https://script.google.com/macros/s/AKfycbwh56DsfDYB9dTJUpvjdHM2qGVXy45G1F_HVIyMm4Ytmmmyom7Gs-yfRiJQ-Y0buWLv/exec';const TEST=location.search.indexOf('test=1')>-1;const JOB=(new URLSearchParams(location.search)).get('j')||'';
 let score=null;
 const s=document.getElementById('scale');
 for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>pick(i);s.appendChild(b);}
-function send(data){try{fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({test:TEST},data))})}catch(e){}}
+function send(data){try{fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({test:TEST,job:JOB},data))})}catch(e){}}
 function pick(i){score=i;send({type:'score',score:i});
  document.getElementById('low').style.display=i<=7?'block':'none';
  document.getElementById('high').style.display=i>=8?'block':'none';
  document.getElementById(i<=7?'low':'high').scrollIntoView({behavior:'smooth'});}
 document.getElementById('tojosh').onclick=e=>{e.preventDefault();document.getElementById('high').style.display='none';document.getElementById('low').style.display='block';document.getElementById('low').scrollIntoView({behavior:'smooth'});};
 document.getElementById('fixform').onsubmit=e=>{e.preventDefault();const f=e.target;
- send({type:'feedback',score,name:f.name.value,phone:f.phone.value,message:f.message.value});
+ send({type:'feedback',score,job:JOB,name:f.name.value,phone:f.phone.value,message:(JOB?'[Job '+JOB+'] ':'')+f.message.value});
  f.style.display='none';document.getElementById('lowdone').style.display='block';};
 </script></body></html>
